@@ -1,0 +1,323 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const mockOrders = [
+  {
+    id: "LT-2026-1048",
+    client: "Arthur Pendelton",
+    company: "Kensington Advisory Ltd",
+    garment: "3-Piece Bespoke Navy Worsted Suit",
+    fabric: "Vitale Barberis Canonico Super 130s (VBC-402)",
+    fittingDate: "2026-12-16",
+    amount: "HK$ 14,800",
+    depositPaid: "HK$ 7,400",
+    status: "In Tailoring",
+    measurements: "Chest: 40.5\" | Waist: 34.0\" | Shoulder: 18.2\" | Sleeve: 25.0\""
+  },
+  {
+    id: "LT-2026-1047",
+    client: "Marcus Vance",
+    company: "Harbourfront Capital",
+    garment: "2x Bespoke Sea Island Cotton Dress Shirts",
+    fabric: "Thomas Mason White Twill (TM-118)",
+    fittingDate: "2026-12-14",
+    amount: "HK$ 3,600",
+    depositPaid: "HK$ 3,600",
+    status: "Ready for Delivery",
+    measurements: "Neck: 15.75\" | Chest: 39.0\" | Waist: 32.5\" | Sleeve: 34.5\""
+  },
+  {
+    id: "LT-2026-1046",
+    client: "Eleanor Sterling",
+    company: "Sterling & Partners",
+    garment: "Double-Breasted Cashmere Overcoat",
+    fabric: "Loro Piana Charcoal Pure Cashmere (LP-901)",
+    fittingDate: "2026-12-19",
+    amount: "HK$ 22,500",
+    depositPaid: "HK$ 11,250",
+    status: "First Fitting",
+    measurements: "Bust: 36.0\" | Waist: 28.5\" | Shoulder: 16.0\" | Length: 42.0\""
+  },
+  {
+    id: "LT-2026-1045",
+    client: "Dr. Julian Mercer",
+    company: "Queen's Medical Group",
+    garment: "Evening Tuxedo & Silk Cummerbund Set",
+    fabric: "Dormeuil Midnight Barathea Wool (DM-774)",
+    fittingDate: "2026-12-22",
+    amount: "HK$ 16,200",
+    depositPaid: "HK$ 8,100",
+    status: "Quotation Sent",
+    measurements: "Chest: 42.0\" | Waist: 36.0\" | Shoulder: 18.8\" | Inseam: 31.5\""
+  },
+  {
+    id: "LT-2026-1044",
+    client: "Kenneth Cheung",
+    company: "Pacific Logistics Asia",
+    garment: "2-Piece Lightweight Tropical Wool Suit",
+    fabric: "Holland & Sherry Crispaire Grey (HS-309)",
+    fittingDate: "2026-12-10",
+    amount: "HK$ 12,400",
+    depositPaid: "HK$ 12,400",
+    status: "Ready for Delivery",
+    measurements: "Chest: 38.5\" | Waist: 32.0\" | Shoulder: 17.5\" | Sleeve: 24.2\""
+  }
+];
+---
+
+<Layout
+  title="Bespoke Tailoring Cloud ERP Sandbox | Prime Layer AI"
+  description="Interactive frontend architectural sandbox demonstrating a cloud order ledger, client measurement tracking, and invoice preview system."
+>
+  <!-- Top Sandbox Banner -->
+  <div class="border-b border-amber-500/30 bg-amber-950/40 px-4 py-2.5 text-center text-xs font-medium text-amber-200">
+    SANDBOX ENVIRONMENT — Displaying synthetic mock data only. No live database or commercial records are connected.
+  </div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2.5 text-slate-300 hover:text-white transition">
+          <img src="/favicon.png" alt="Prime Layer AI" class="h-8 w-8 rounded object-contain" />
+          <span class="font-['Plus_Jakarta_Sans',sans-serif] text-base font-bold text-white">
+            Prime Layer <span class="text-cyan-400">AI</span>
+          </span>
+        </a>
+        <span class="text-slate-600">/</span>
+        <span class="rounded bg-slate-800 px-2.5 py-1 font-mono text-xs font-semibold text-cyan-300">
+          Tailoring Cloud ERP v2.0
+        </span>
+      </div>
+
+      <a
+        href="/"
+        class="rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition"
+      >
+        ← Back to Consultancy
+      </a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 py-10">
+    <!-- Dashboard KPI Cards -->
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+        <div class="text-xs font-medium text-slate-400">90-Day Active Orders</div>
+        <div class="mt-2 font-['Plus_Jakarta_Sans',sans-serif] text-2xl font-extrabold text-white">24</div>
+        <div class="mt-1 text-xs text-emerald-400">+18% vs prior quarter</div>
+      </div>
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+        <div class="text-xs font-medium text-slate-400">Workshop In-Progress</div>
+        <div class="mt-2 font-['Plus_Jakarta_Sans',sans-serif] text-2xl font-extrabold text-cyan-400">11</div>
+        <div class="mt-1 text-xs text-slate-400">3 scheduled for fitting</div>
+      </div>
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+        <div class="text-xs font-medium text-slate-400">Ready for Dispatch</div>
+        <div class="mt-2 font-['Plus_Jakarta_Sans',sans-serif] text-2xl font-extrabold text-emerald-400">7</div>
+        <div class="mt-1 text-xs text-slate-400">QA &amp; steam pressed</div>
+      </div>
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+        <div class="text-xs font-medium text-slate-400">Cloud Backup Status</div>
+        <div class="mt-2 font-['Plus_Jakarta_Sans',sans-serif] text-2xl font-extrabold text-white">Healthy</div>
+        <div class="mt-1 text-xs text-cyan-300">7-Day Rotating Snapshot</div>
+      </div>
+    </div>
+
+    <!-- Filter & Search Controls -->
+    <div class="mt-8 flex flex-col justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900/40 p-5 sm:flex-row sm:items-center">
+      <div class="flex flex-wrap gap-2" id="status-filters">
+        <button
+          type="button"
+          data-filter="ALL"
+          class="filter-btn rounded-lg bg-cyan-400 px-3.5 py-1.5 text-xs font-bold text-slate-950 transition"
+        >
+          All Orders (5)
+        </button>
+        <button
+          type="button"
+          data-filter="In Tailoring"
+          class="filter-btn rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:border-slate-500 transition"
+        >
+          In Tailoring
+        </button>
+        <button
+          type="button"
+          data-filter="First Fitting"
+          class="filter-btn rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:border-slate-500 transition"
+        >
+          First Fitting
+        </button>
+        <button
+          type="button"
+          data-filter="Ready for Delivery"
+          class="filter-btn rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:border-slate-500 transition"
+        >
+          Ready for Delivery
+        </button>
+      </div>
+
+      <div class="w-full sm:w-72">
+        <label for="order-search" class="sr-only">Search orders</label>
+        <input
+          id="order-search"
+          type="text"
+          placeholder="Search order ID, client, fabric..."
+          class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+        />
+      </div>
+    </div>
+
+    <!-- Order Ledger Table -->
+    <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-xl">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-slate-800 bg-slate-900/80 text-xs uppercase tracking-wider text-slate-400">
+            <tr>
+              <th class="px-5 py-4">Order ID</th>
+              <th class="px-5 py-4">Client &amp; Organization</th>
+              <th class="px-5 py-4">Garment &amp; Mill Fabric</th>
+              <th class="px-5 py-4">Status</th>
+              <th class="px-5 py-4">Total</th>
+              <th class="px-5 py-4 text-right">Document</th>
+            </tr>
+          </thead>
+          <tbody id="orders-tbody" class="divide-y divide-slate-800/80">
+            {mockOrders.map((order) => (
+              <tr
+                class="order-row hover:bg-slate-900/50 transition"
+                data-status={order.status}
+                data-search={`${order.id} ${order.client} ${order.company} ${order.garment} ${order.fabric}`.toLowerCase()}
+              >
+                <td class="whitespace-nowrap px-5 py-4 font-mono text-xs font-semibold text-cyan-400">
+                  {order.id}
+                </td>
+                <td class="px-5 py-4">
+                  <div class="font-semibold text-white">{order.client}</div>
+                  <div class="text-xs text-slate-400">{order.company}</div>
+                </td>
+                <td class="px-5 py-4">
+                  <div class="text-slate-200">{order.garment}</div>
+                  <div class="text-xs text-slate-400">{order.fabric}</div>
+                </td>
+                <td class="whitespace-nowrap px-5 py-4">
+                  <span class={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
+                    order.status === "Ready for Delivery"
+                      ? "bg-emerald-950/80 text-emerald-300 border border-emerald-500/30"
+                      : order.status === "In Tailoring"
+                      ? "bg-cyan-950/80 text-cyan-300 border border-cyan-500/30"
+                      : "bg-indigo-950/80 text-indigo-300 border border-indigo-500/30"
+                  }`}>
+                    {order.status}
+                  </span>
+                </td>
+                <td class="whitespace-nowrap px-5 py-4 font-mono text-xs font-semibold text-white">
+                  {order.amount}
+                </td>
+                <td class="whitespace-nowrap px-5 py-4 text-right">
+                  <button
+                    type="button"
+                    class="preview-invoice-btn rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-cyan-300 hover:border-cyan-400 hover:bg-slate-800 transition"
+                    data-id={order.id}
+                    data-client={order.client}
+                    data-company={order.company}
+                    data-garment={order.garment}
+                    data-fabric={order.fabric}
+                    data-fitting={order.fittingDate}
+                    data-amount={order.amount}
+                    data-deposit={order.depositPaid}
+                    data-status={order.status}
+                    data-measurements={order.measurements}
+                  >
+                    Preview Invoice
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div id="empty-state" class="hidden px-6 py-12 text-center text-sm text-slate-400">
+        No mock orders match your current filter criteria.
+      </div>
+    </div>
+  </main>
+
+  <!-- Invoice / Spec Sheet Preview Modal -->
+  <div
+    id="invoice-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="w-full max-w-lg rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl">
+      <div class="flex items-start justify-between border-b border-slate-800 pb-4">
+        <div>
+          <div class="font-mono text-xs text-cyan-400" id="modal-order-id">LT-2026-0000</div>
+          <h3 id="modal-title" class="mt-1 font-['Plus_Jakarta_Sans',sans-serif] text-xl font-bold text-white">
+            Bespoke Work Order &amp; Invoice Summary
+          </h3>
+        </div>
+        <button
+          type="button"
+          id="close-modal-btn"
+          class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white transition"
+          aria-label="Close modal"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="mt-5 space-y-4 text-sm">
+        <div class="grid grid-cols-2 gap-4 rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+          <div>
+            <div class="text-xs text-slate-400">Client Name</div>
+            <div class="mt-0.5 font-semibold text-white" id="modal-client">-</div>
+            <div class="text-xs text-slate-400" id="modal-company">-</div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-400">Scheduled Fitting</div>
+            <div class="mt-0.5 font-mono text-xs font-semibold text-cyan-300" id="modal-fitting">-</div>
+            <div class="mt-1 text-xs text-emerald-400" id="modal-status">-</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Garment &amp; Mill Specification</div>
+          <div class="mt-1 font-medium text-white" id="modal-garment">-</div>
+          <div class="text-xs text-slate-400" id="modal-fabric">-</div>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Recorded Tailor Measurements</div>
+          <div class="mt-1 font-mono text-xs text-slate-200" id="modal-measurements">-</div>
+        </div>
+
+        <div class="flex items-center justify-between border-t border-slate-800 pt-4">
+          <div>
+            <div class="text-xs text-slate-400">Deposit Settled</div>
+            <div class="font-mono text-sm font-semibold text-emerald-400" id="modal-deposit">-</div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs text-slate-400">Total Order Value</div>
+            <div class="font-mono text-lg font-extrabold text-white" id="modal-amount">-</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-3">
+        <button
+          type="button"
+          id="modal-done-btn"
+          class="rounded-xl bg-cyan-400 px-5 py-2.5 text-xs font-bold text-slate-950 hover:bg-cyan-300 transition"
+        >
+          Close Preview
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- External JS file to strictly comply with CSP script-src 'self' -->
+  <script src="/erp-demo.js" defer></script>
+</Layout>

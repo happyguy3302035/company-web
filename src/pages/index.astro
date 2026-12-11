@@ -25,13 +25,18 @@ const deployments = [
     name: "Executive Interview Series & Whitepaper Hub",
     metrics: "p95 Latency: 131ms • 2,000 Concurrent Req • A+ Security Headers",
     summary: "Edge-deployed campaign hub featuring multi-episode official YouTube integration, speaker profiles, gated lead capture modals, and full GTM/LinkedIn/Google Ads attribution readiness.",
-    url: "https://hub.primelayerai.uk/"
+    url: "https://hub.primelayerai.uk/",
+    linkLabel: "Visit Live Site (hub.primelayerai.uk)",
+    external: true
   },
   {
     category: "Enterprise Cloud ERP / Order Management",
-    name: "Bespoke Tailoring Cloud ERP Platform",
-    metrics: "Zero Trust Tunnel • Automated 7-Day Rotating Backups • A+ HTTP Observatory",
-    summary: "Full-stack migration of a legacy RAID server order system into a modern cloud ERP supporting client ledgers, quotation workflows, automated PDF invoicing, and mobile operations."
+    name: "Bespoke Tailoring Cloud ERP Platform (Sandbox)",
+    metrics: "Zero Trust Architecture • Automated 7-Day Rotating Backups • Interactive UI Demo",
+    summary: "Full-stack modernization of a legacy server order system into a responsive cloud ERP supporting client ledgers, quotation workflows, automated PDF invoicing, and mobile operations.",
+    url: "/erp-demo",
+    linkLabel: "Launch Interactive ERP Sandbox",
+    external: false
   }
 ];
 ---
@@ -41,7 +46,6 @@ const deployments = [
   <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
       <a href="#" class="flex items-center gap-3">
-        <!-- Infinity-inspired Brand Emblem -->
         <img
           src="/favicon.png"
           alt="Prime Layer AI"
@@ -159,7 +163,7 @@ const deployments = [
               Selected Live Deployments
             </h2>
             <p class="mt-3 text-slate-400">
-              Production systems and campaign architectures currently operating on Cloudflare Edge &amp; Zero Trust infrastructure.
+              Production systems and interactive architectural sandboxes engineered for enterprise security and operational clarity.
             </p>
           </div>
         </div>
@@ -185,11 +189,11 @@ const deployments = [
               <div class="mt-8 pt-6 border-t border-slate-800/80">
                 <a
                   href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={project.external ? "_blank" : undefined}
+                  rel={project.external ? "noopener noreferrer" : undefined}
                   class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition"
                 >
-                  Visit Live Site ({project.url.replace('https://', '').replace('/', '')})
+                  {project.linkLabel}
                   <span aria-hidden="true">→</span>
                 </a>
               </div>
